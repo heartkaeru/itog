@@ -15,6 +15,8 @@ public class Athlete extends Person {
         this.musclePercent = musclePercent;
     }
 
+    public double getMusclePercent() { return musclePercent; }
+
     @Override
     public String getInfo() {
         return super.getInfo() + String.format(", Мышечная масса: %.1f%% (Спортсмен)", musclePercent);

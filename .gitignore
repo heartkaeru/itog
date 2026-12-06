@@ -11,6 +11,8 @@ target/
 .idea/libraries/
 *.iws
 *.iml
+/data/
+/target/
 *.ipr
 
 ### Eclipse ###

@@ -11,6 +11,8 @@ public class Patient extends Person {
         this.age = age;
     }
 
+    public int getAge() { return age; }
+
     @Override
     public String getInfo() {
         return super.getInfo() + String.format(", Возраст: %d лет (Пациент)", age);
