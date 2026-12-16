@@ -1,6 +1,7 @@
 package ru.urfu.student.project.app;
 
 import ru.urfu.student.project.model.Athlete;
+import ru.urfu.student.project.exception.InvalidBodyCompositionException;
 import ru.urfu.student.project.model.Patient;
 import ru.urfu.student.project.model.Person;
 import ru.urfu.student.project.service.PeopleStorageService;
@@ -21,7 +22,7 @@ public class Main {
         try {
             List<Person> people = loadPeople(storage);
             new ConsoleMenu(people, storage).run();
-        } catch (IOException | IllegalArgumentException e) {
+        } catch (IOException | IllegalArgumentException | InvalidBodyCompositionException e) {
             System.out.println("Не удалось открыть хранилище: " + e.getMessage());
         }
     }

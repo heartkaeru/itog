@@ -21,8 +21,8 @@ public enum BmiCategory {
             throw new IllegalArgumentException("Некорректное значение ИМТ: " + bmi);
         }
         if (bmi < 18.5) return UNDERWEIGHT;
-        if (bmi <= 24.9) return NORMAL;
-        if (bmi <= 29.9) return OVERWEIGHT;
+        if (bmi < 25.0) return NORMAL;
+        if (bmi < 30.0) return OVERWEIGHT;
         return OBESE;
     }
 }

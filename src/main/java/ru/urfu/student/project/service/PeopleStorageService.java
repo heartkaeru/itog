@@ -12,7 +12,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Reads and writes people as a JSON collection. */
 public class PeopleStorageService {
     private static final TypeReference<List<PersonData>> PEOPLE_TYPE = new TypeReference<>() {};
 
@@ -55,14 +54,13 @@ public class PeopleStorageService {
             return new PersonData("patient", patient.getName(), patient.getWeight(), patient.getHeight(),
                     null, patient.getAge());
         }
-        return new PersonData("person", person.getName(), person.getWeight(), person.getHeight(), null, null);
+        throw new IllegalArgumentException("Неизвестный тип человека: " + person.getClass().getName());
     }
 
     private static Person toPerson(PersonData record) {
         return switch (record.type()) {
             case "athlete" -> new Athlete(record.name(), record.weight(), record.height(), record.musclePercent());
             case "patient" -> new Patient(record.name(), record.weight(), record.height(), record.age());
-            case "person" -> new Person(record.name(), record.weight(), record.height());
             default -> throw new IllegalArgumentException("Неизвестный тип человека в JSON: " + record.type());
         };
     }

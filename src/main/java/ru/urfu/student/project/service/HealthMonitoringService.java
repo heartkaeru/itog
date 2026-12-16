@@ -3,7 +3,6 @@ package ru.urfu.student.project.service;
 import ru.urfu.student.project.exception.SnapshotCreationException;
 import ru.urfu.student.project.model.BmiCategory;
 import ru.urfu.student.project.model.HealthSnapshot;
-import ru.urfu.student.project.model.Athlete;
 import ru.urfu.student.project.model.Patient;
 import ru.urfu.student.project.model.Person;
 
@@ -24,18 +23,16 @@ public class HealthMonitoringService {
         }
     }
 
-    public String buildRecommendation(Person person) {
-        BmiCategory category = person.getBmiCategoryEnum();
-        String rolePrefix = person instanceof Athlete ? "Для спортсмена"
-                : person instanceof Patient ? "Для пациента" : "Общая рекомендация";
+    public String buildRecommendation(Patient patient) {
+        BmiCategory category = patient.getBmiCategoryEnum();
         String advice = switch (category) {
             case UNDERWEIGHT -> "увеличить калорийность рациона и добавить силовую работу для набора мышечной массы.";
             case NORMAL -> "поддерживать текущий баланс питания, сна и регулярной активности.";
             case OVERWEIGHT -> "скорректировать суточный калораж и повысить объём аэробных нагрузок.";
             case OBESE -> "обратиться к врачу для составления безопасного плана снижения веса и контроля показателей.";
         };
-        return String.format("%s (%s, ИМТ %.2f): %s", rolePrefix, category.getRussianLabel(),
-                person.calculateBmi(), advice);
+        return String.format("Рекомендация для пациента %s (ИМТ %.2f, %s): %s",
+                patient.getName(), patient.calculateBmi(), category.getRussianLabel(), advice);
     }
 
     public HealthSnapshot findSnapshotByName(HealthSnapshot[] snapshots, String name) {

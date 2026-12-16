@@ -2,7 +2,6 @@ package ru.urfu.student.project.ui;
 
 import java.util.Scanner;
 
-/** Reads and validates values entered in the console. */
 public class ConsoleInput {
     private final Scanner scanner;
 
@@ -36,9 +35,25 @@ public class ConsoleInput {
                     return number;
                 }
             } catch (NumberFormatException ignored) {
-                // Show the same validation message for malformed and out-of-range values.
             }
             System.out.println("Введите положительное число, например 65.5.");
+        }
+    }
+
+    public double readNonNegativeDouble(String prompt) {
+        while (true) {
+            String value = readText(prompt);
+            if (value == null) {
+                throw new IllegalStateException("Ввод завершён.");
+            }
+            try {
+                double number = Double.parseDouble(value.replace(',', '.'));
+                if (Double.isFinite(number) && number >= 0) {
+                    return number;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.println("Введите неотрицательное число, например 48.5.");
         }
     }
 
@@ -54,9 +69,30 @@ public class ConsoleInput {
                     return number;
                 }
             } catch (NumberFormatException ignored) {
-                // Show the same validation message for malformed and out-of-range values.
             }
             System.out.println("Введите целое положительное число.");
         }
     }
+
+    public int readIntInRange(String prompt, int minimum, int maximum) {
+        if (minimum > maximum) {
+            throw new IllegalArgumentException("Минимум не может быть больше максимума");
+        }
+
+        while (true) {
+            String value = readText(prompt);
+            if (value == null) {
+                throw new IllegalStateException("Ввод завершён.");
+            }
+            try {
+                int number = Integer.parseInt(value);
+                if (number >= minimum && number <= maximum) {
+                    return number;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.printf("Введите целое число от %d до %d.%n", minimum, maximum);
+        }
+    }
+
 }

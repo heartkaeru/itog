@@ -2,7 +2,7 @@ package ru.urfu.student.project.model;
 
 import java.util.Objects;
 
-public class Person {
+public abstract class Person {
     private final String name;
     private final double weight;
     private final double height;

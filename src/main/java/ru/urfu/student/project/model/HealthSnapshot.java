@@ -2,7 +2,8 @@ package ru.urfu.student.project.model;
 
 import java.util.Objects;
 
-public record HealthSnapshot(String subjectName, double weightKg, double heightM, double bmi, BmiCategory category)
+public record HealthSnapshot(String subjectName, double weightKg, double heightM,
+                             double bmi, BmiCategory category)
         implements Comparable<HealthSnapshot> {
 
     public HealthSnapshot {
