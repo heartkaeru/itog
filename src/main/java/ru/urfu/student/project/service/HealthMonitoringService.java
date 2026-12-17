@@ -7,7 +7,6 @@ import ru.urfu.student.project.model.Patient;
 import ru.urfu.student.project.model.Person;
 
 import java.util.Arrays;
-import java.util.NoSuchElementException;
 
 public class HealthMonitoringService {
     public HealthSnapshot createSnapshot(Person person) throws SnapshotCreationException {
@@ -33,13 +32,6 @@ public class HealthMonitoringService {
         };
         return String.format("Рекомендация для пациента %s (ИМТ %.2f, %s): %s",
                 patient.getName(), patient.calculateBmi(), category.getRussianLabel(), advice);
-    }
-
-    public HealthSnapshot findSnapshotByName(HealthSnapshot[] snapshots, String name) {
-        for (HealthSnapshot snapshot : snapshots) {
-            if (snapshot.subjectName().equalsIgnoreCase(name)) return snapshot;
-        }
-        throw new NoSuchElementException("Замер для человека «" + name + "» не найден");
     }
 
     public HealthSnapshot[] sortSnapshotsByBmi(HealthSnapshot[] snapshots) {
